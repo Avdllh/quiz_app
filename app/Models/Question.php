@@ -8,14 +8,18 @@ class Question extends Model
 {
     protected $fillable = [
         'quiz_id',
-        'text',
+        'question_text',
+        'question_type',
+        'options',
+        'correct_answer',
+        'order',
     ];
+
+    protected $casts = [
+        'options' => 'array',
+    ];
+
     public function quiz() {
-    return $this->belongsTo(Quiz::class);
-}
-
-public function options() {
-    return $this->hasMany(Option::class);
-}
-
+        return $this->belongsTo(Quiz::class);
+    }
 }

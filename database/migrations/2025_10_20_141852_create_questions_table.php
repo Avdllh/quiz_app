@@ -12,14 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('questions', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('quiz_id')->constrained()->onDelete('cascade');
-            $table->text('question_text');
-            $table->string('question_type')->default('multiple_choice');
-            $table->integer('order')->nullable();
-            $table->timestamps();
-        });
-    }
+        $table->id();
+        $table->foreignId('quiz_id')->constrained()->onDelete('cascade');
+        $table->string('question_text');
+        $table->enum('question_type', ['multiple_choice', 'true_false'])->default('multiple_choice');
+        $table->integer('order')->default(0);
+        $table->timestamps();
+    });
+}
 
     /**
      * Reverse the migrations.

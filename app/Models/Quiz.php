@@ -9,6 +9,7 @@ class Quiz extends Model
     protected $fillable = [
         'title',
         'description',
+        'created_by',
     ];
     public function questions() {
         return $this->hasMany(Question::class);

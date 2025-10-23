@@ -11,7 +11,7 @@ class QuizController extends Controller
      */
     public function index()
     {
-        return view('admin.quizzes.index');
+        return "Quiz Index Page";
     }
 
     /**
@@ -19,7 +19,7 @@ class QuizController extends Controller
      */
     public function create()
     {
-        return view('admin.quizzes.create');
+        
     }
 
     /**

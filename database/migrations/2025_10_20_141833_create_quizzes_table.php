@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('description')->nullable();
-            $table->foreignId('created_by')->constrained('users'); // If using users table
+            $table->foreignId('created_by')->constrained('users')->nullable(); // If using users table
             $table->timestamps();
         });
     }
