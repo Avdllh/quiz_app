@@ -50,4 +50,14 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    public function quizAttempts()
+{
+    return $this->hasMany(\App\Models\QuizAttempt::class);
+}
+
+public function quizzes()
+{
+    return $this->hasMany(\App\Models\Quiz::class, 'created_by');
+}
+
 }

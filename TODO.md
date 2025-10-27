@@ -1,22 +1,8 @@
-# TODO: Implement All Improvements for Questions Functionality
+# TODO: Fix RouteNotFoundException for 'questions.export'
 
-## Core Fixes
-- [x] Fix Alpine.js bindings in create modal (make question_type reactive, bind data properly)
-- [x] Add pagination to questions index (controller and view)
-- [x] Add search and filter functionality (by quiz, type, text)
-- [x] Create Form Request classes for store and update validation
-- [ ] Extend Question model for additional question types (short_answer, fill_in_blank)
-- [ ] Add eager loading for quizzes in index
-- [ ] Improve error handling and flash messages
+## Steps to Complete
 
-## Enhancements
-- [ ] Add ordering functionality (drag-and-drop in view, update in controller)
-- [ ] Implement bulk delete action
-- [ ] Add accessibility features (ARIA labels, keyboard navigation)
-- [ ] Add basic tests for QuestionController
-- [ ] Add import/export functionality for questions
-- [ ] Implement question analytics (difficulty, usage stats)
-- [ ] Add media support (images in questions)
-- [ ] Add randomization options for quizzes
-- [ ] Internationalization (translations for UI)
-- [ ] Performance optimizations (caching, indexing)
+- [x] Update routes/web.php: Remove {quiz} parameter from export and import routes, add sample route
+- [x] Update app/Http/Controllers/Admin/QuestionImportExportController.php: Modify export to handle all questions, add sample method, update import to require quiz selection
+- [x] Update app/Export/QuestionsExport.php: Modify to export all questions if quizId is null
+- [x] Update resources/views/admin/questions/index.blade.php: Add quiz selector to import form, update export link to not require quiz

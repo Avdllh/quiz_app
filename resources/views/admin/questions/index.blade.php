@@ -5,8 +5,6 @@
         </h2>
     </x-slot>
 
-     @section('content')
-
     <div class="py-12"
          x-data="{ questionToDelete: null, questionToEdit: null, questionData: { question_text: '', question_type: 'multiple_choice', options: [], correct_option: null, correct_option_tf: 'true' }, selectedQuestions: [], searchQuery: '', filterQuiz: '', filterType: '' }">
 
@@ -20,10 +18,58 @@
                         </x-primary-button>
                     </div>
 
+                    <div class="mb-6">
+                        <div class="space-x-3">
+                            <!-- Export Button -->
+                            <div class="inline-flex items-center space-x-2">
+                                <select id="export_quiz" class="border border-gray-300 rounded-lg text-sm px-2 py-2">
+                                    <option value="">All Questions</option>
+                                    @foreach($quizzes as $quiz)
+                                        <option value="{{ $quiz->id }}">{{ $quiz->title }}</option>
+                                    @endforeach
+                                </select>
+                                <a id="export-link" href="{{ route('admin.questions.export') }}"
+                                   class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition">
+                                    Export Questions
+                                </a>
+                            </div>
+
+                            <!-- Import Form -->
+                            <form action="{{ route('admin.questions.import') }}" method="POST" enctype="multipart/form-data" class="inline-flex items-center space-x-2">
+                                @csrf
+                                <select name="quiz_id" class="border border-gray-300 rounded-lg text-sm px-2 py-2" required>
+                                    <option value="">Select Quiz</option>
+                                    @foreach($quizzes as $quiz)
+                                        <option value="{{ $quiz->id }}">{{ $quiz->title }}</option>
+                                    @endforeach
+                                </select>
+                                <input type="file" name="file" accept=".xlsx,.csv" required
+                                       class="border border-gray-300 rounded-lg text-sm px-2 py-1">
+                                <button type="submit"
+                                        class="bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-700 transition">
+                                    📥 Import
+                                </button>
+                            </form>
+
+                            <!-- Download Sample -->
+                            <a href="{{ route('admin.questions.sample') }}"
+                               class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300 transition">
+                                Download Sample
+                            </a>
+                        </div>
+                    </div>
+
                     {{-- Success message --}}
                     @if (session('success'))
                         <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
                             {{ session('success') }}
+                        </div>
+                    @endif
+
+                    {{-- Error message --}}
+                    @if (session('error'))
+                        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+                            {{ session('error') }}
                         </div>
                     @endif
 
@@ -86,28 +132,21 @@
                                             @endif
                                         </td>
                                         <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                            <x-primary-button
-                                                x-on:click.prevent="
-                                                    $dispatch('open-modal', 'edit-question');
-                                                    questionToEdit = {{ $question->id }};
-                                                    questionData = {
+                                            <button x-on:click.prevent="$dispatch('open-modal', 'edit-question');questionToEdit = {{ $question->id }};
+                                                        questionData = {
                                                         question_text: '{{ $question->question_text }}',
                                                         question_type: '{{ $question->question_type }}',
                                                         options: {{ $question->options ? json_encode($question->options) : '[]' }},
                                                         correct_option: {{ $question->correct_answer }},
                                                         correct_option_tf: '{{ $question->correct_answer }}'
                                                     };
-                                                ">
+                                                " class="text-blue-600 hover:text-blue-900 mr-2">
                                                 Edit
-                                            </x-primary-button>
+                                            </button>
 
-                                            <x-danger-button
-                                                x-on:click.prevent="
-                                                    $dispatch('open-modal', 'confirm-question-deletion');
-                                                    questionToDelete = {{ $question->id }};
-                                                ">
+                                            <button x-on:click.prevent="$dispatch('open-modal', 'confirm-question-deletion'); questionToDelete = {{ $question->id }};" class="text-red-600 hover:text-red-900">
                                                 Delete
-                                            </x-danger-button>
+                                            <button>
                                         </td>
                                     </tr>
                                 @endforeach
@@ -302,8 +341,22 @@
                         tfSection.style.display = 'block';
                     }
                 });
+
+                // Update export link based on selected quiz
+                const exportQuizSelect = document.getElementById('export_quiz');
+                const exportLink = document.getElementById('export-link');
+
+                exportQuizSelect.addEventListener('change', function () {
+                    const quizId = this.value;
+                    const baseUrl = '{{ route("admin.questions.export") }}';
+                    if (quizId) {
+                        exportLink.href = baseUrl + '?quiz_id=' + quizId;
+                    } else {
+                        exportLink.href = baseUrl;
+                    }
+                });
             </script>
         </x-modal>
     </div>
-    @endsection
+
 </x-app-layout>

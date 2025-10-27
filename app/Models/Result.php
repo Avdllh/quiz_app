@@ -18,6 +18,18 @@ protected $fillable=[
     'user_id',
     'quiz_id',
     'score',
+    'answers',
+    'quiz_attempt_id',
 ];
+
+public function question()
+{
+    return $this->belongsTo(\App\Models\Question::class);
+}
+
+public function option()
+{
+    return $this->belongsTo(\App\Models\Option::class);
+}
 
 }

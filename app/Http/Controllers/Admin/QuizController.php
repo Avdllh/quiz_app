@@ -14,7 +14,17 @@ class QuizController extends Controller
      */
     public function index()
     {
-        $quizzes = Quiz::all();
+        $quizzes = Quiz::withCount('quizAttempts')
+            ->with(['quizAttempts' => function ($query) {
+                $query->selectRaw('quiz_id, AVG(percentage) as avg_score')
+                    ->groupBy('quiz_id');
+            }])
+            ->get()
+            ->map(function ($quiz) {
+                $quiz->avg_score = $quiz->quizAttempts->first()->avg_score ?? 0;
+                return $quiz;
+            });
+
         return view('admin.quizzes.index', compact('quizzes'));
     }
 
@@ -33,17 +43,15 @@ class QuizController extends Controller
     {
         $created_by = Auth::id();
         // dd($created_by);
-        $request->validate([
+        $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
+            'duration' => 'required|integer|min:1',
         ]);
 
+        $validated['created_by'] = $created_by;
 
-        Quiz::create([
-            'title' => $request->title,
-            'description' => $request->description,
-            'created_by' => $created_by,
-        ]);
+        Quiz::create($validated);
 
         return redirect()->route('admin.quizzes.index')->with('success', 'Quiz created successfully.');
     }
@@ -70,15 +78,13 @@ class QuizController extends Controller
      */
     public function update(Request $request, Quiz $quiz)
     {
-        $request->validate([
+        $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
+            'duration' => 'required|integer|min:1',
         ]);
 
-        $quiz->update([
-            'title' => $request->title,
-            'description' => $request->description,
-        ]);
+        $quiz->update($validated);
 
         return redirect()->route('admin.quizzes.index')->with('success', 'Quiz updated successfully.');
     }
@@ -93,4 +99,5 @@ class QuizController extends Controller
 
         return redirect()->route('admin.quizzes.index')->with('success', 'Quiz deleted successfully.');
     }
+  
 }

@@ -6,7 +6,7 @@
 
         </x-slot>
 
-        @section('content')
+       
         <div class="py-12" x-data="{ quizToDelete: null, quizToEdit: null, quizData: null }">
             <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
                 <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
@@ -33,6 +33,9 @@
                                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-900 uppercase tracking-wider">ID</th>
                                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-900 uppercase tracking-wider">Title</th>
                                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-900 uppercase tracking-wider">Description</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-900 uppercase tracking-wider">Attempts</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-900 uppercase tracking-wider">Avg Score</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-900 uppercase tracking-wider">Timer</th>
                                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-900 uppercase tracking-wider">Actions</th>
                                     </tr>
                                 </thead>
@@ -42,15 +45,18 @@
                                             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ $quiz->id }}</td>
                                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $quiz->title }}</td>
                                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $quiz->description }}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $quiz->quiz_attempts_count }}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ number_format($quiz->avg_score, 1) }}%</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $quiz->duration }} minutes</td>
                                             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
 
                                             
-                                                <x-primary-button x-on:click.prevent="$dispatch('open-modal', 'edit-quiz'); quizToEdit = {{ $quiz->id }}; quizData = { title: '{{ $quiz->title }}', description: '{{ $quiz->description }}' }">
+                                                <button x-on:click.prevent="$dispatch('open-modal', 'edit-quiz'); quizToEdit = {{ $quiz->id }}; quizData = { title: '{{ $quiz->title }}', description: '{{ $quiz->description }}', duration: {{ $quiz->duration }} }" class="text-blue-600 hover:text-blue-900 mr-2">
                                                     Edit
-                                                </x-primary-button>
-                                                <x-danger-button x-on:click.prevent="$dispatch('open-modal', 'confirm-quiz-deletion'); quizToDelete = {{ $quiz->id }}">
+                                                </button>
+                                                <button x-on:click.prevent="$dispatch('open-modal', 'confirm-quiz-deletion'); quizToDelete = {{ $quiz->id }} " class="text-red-600 hover:text-red-900">
                                                     Delete
-                                                </x-danger-button>
+                                                </button>
 
                                             </td>
                                         </tr>
@@ -80,6 +86,13 @@
                                 <x-input-label for="description" :value="__('Description')" />
                                 <textarea id="description" name="description" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" rows="4" x-model="quizData.description" required></textarea>
                                 <x-input-error :messages="$errors->get('description')" class="mt-2" />
+                            </div>
+
+                            <div class="mt-4">
+                                <label for="duration" class="block text-sm font-medium text-gray-700">Quiz Duration (in minutes)</label>
+                                <input type="number" name="duration" id="duration" min="1" required
+                                       x-model="quizData.duration"
+                                       class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
                             </div>
 
                             <div class="flex items-center justify-end mt-6">
@@ -132,6 +145,13 @@
                                 <x-input-error :messages="$errors->get('description')" class="mt-2" />
                             </div>
 
+                            <div class="mb-4">
+                                <label for="duration" class="block text-sm font-medium text-gray-700">Quiz Duration (in minutes)</label>
+                                <input type="number" name="duration" id="duration" min="1" required
+                                       value="{{ old('duration', 5) }}"
+                                       class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+                            </div>
+
                             <div class="flex items-center justify-end mt-3">
                                 <x-secondary-button type="button" x-on:click="$dispatch('close-modal', 'create-quiz')">
                                     {{ __('Cancel') }}
@@ -147,5 +167,5 @@
 
         </div>
         
-        @endsection
+       
     </x-app-layout>
