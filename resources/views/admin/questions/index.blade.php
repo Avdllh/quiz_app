@@ -29,7 +29,7 @@
                                     @endforeach
                                 </select>
                                 <a id="export-link" href="{{ route('admin.questions.export') }}"
-                                   class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition">
+                                   class="bg-green-600 text-white md:p-2 lg:px-2 lg:py-2 rounded-lg hover:bg-green-700 transition">
                                     Export Questions
                                 </a>
                             </div>
@@ -37,17 +37,17 @@
                             <!-- Import Form -->
                             <form action="{{ route('admin.questions.import') }}" method="POST" enctype="multipart/form-data" class="inline-flex items-center space-x-2">
                                 @csrf
-                                <select name="quiz_id" class="border border-gray-300 rounded-lg text-sm px-2 py-2" required>
+                                <select name="quiz_id" class="border border-gray-300 z-1000 rounded-lg text-sm px-2 py-2" required>
                                     <option value="">Select Quiz</option>
                                     @foreach($quizzes as $quiz)
                                         <option value="{{ $quiz->id }}">{{ $quiz->title }}</option>
                                     @endforeach
                                 </select>
                                 <input type="file" name="file" accept=".xlsx,.csv" required
-                                       class="border border-gray-300 rounded-lg text-sm px-2 py-1">
+                                       class="border border-gray-300 rounded-lg text-sm py-1">
                                 <button type="submit"
-                                        class="bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-700 transition">
-                                    📥 Import
+                                        class="bg-blue-600 text-white px-1 py-2 rounded-lg hover:bg-blue-700 transition">
+                                     Import <x-bx-import />
                                 </button>
                             </form>
 
@@ -255,7 +255,7 @@
                 @csrf
                 <div>
                     <x-input-label for="quiz_id" :value="__('Select Quiz')" />
-                    <select name="quiz_id" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                    <select name="quiz_id" class="mt-1 block w-md border-gray-300 focus:border-indigo-500 z-1000 focus:ring-indigo-500 rounded-md shadow-sm" required>
                         <option value="">Select a Quiz</option>
                         @foreach(\App\Models\Quiz::all() as $quiz)
                             <option value="{{ $quiz->id }}">{{ $quiz->title }}</option>

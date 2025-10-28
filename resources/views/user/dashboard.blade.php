@@ -1,9 +1,11 @@
 <x-app-layout>
+
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
             {{ __('My Dashboard') }}
         </h2>
     </x-slot>
+
 
     <div class="py-8 px-6 bg-gradient-to-b from-blue-50 to-white min-h-[85vh]">
         <div class="max-w-6xl mx-auto space-y-8">
@@ -11,7 +13,7 @@
             <!-- Welcome Message -->
             <div class="text-center">
                 <h1 class="text-2xl font-bold text-gray-800">
-                    Welcome back, {{ Auth::user()->name }} 
+                    Welcome back, {{ Auth::user()->name }}
                 </h1>
                 <p class="text-gray-600 text-sm">Here’s a summary of your quiz performance.</p>
             </div>
@@ -56,4 +58,6 @@
             </div>
         </div>
     </div>
+
 </x-app-layout>
+
